@@ -186,3 +186,42 @@ GHCR - Github Container Registry
 Github event:
 Pull request to main - Test run + Image build
 Push to main - Image publish + Test run + Image build
+
+
+Apache Airflow
+-workflow orchestration platform
+-Helps you define a series of tasks, specify how they depend on each other and control when and how they execute
+
+Lets take an example
+-A company recives customers transaction data every day
+
+Company needs to:
+-download the transaction data from a source
+-validate the incoming records
+-clean and transform the data
+-load and preprocess data into a database
+-genrate a report after processing finishes
+
+Suppose we have a Python script that perform all these steps
+-But what if scripts fails halfway ?
+-How do you schedule it to run every day ?
+-How do you retry a failed task without repeating all the previous steps ?
+-How do you monitor hunderes of workflows?
+
+Solution is Airflow
+
+WIth Airflow we can:
+-Define schedule centrally
+-Define dependecies in a DAG
+-Configure a task retries
+-View task logs and execution status centrally
+-Monitor workflows through the UI
+
+Airflow Architectre
+-DAG Files: Python workflow definitions
+-DAG Processor: Parses DAG files and discovers workflows
+-Scheduler: Determine which tasks are ready to run
+-Executor and Task Workers: Execute task using configure execution environment
+-External Systems: Python, jobs, datasets, Spark, AWS, APIs
+-Metadata DB: Stores workflow definitions, metadata, task states, run info, scheduling info
+-API Server and Web UI: Lets user view workflows, trigger runs, inspect task...
