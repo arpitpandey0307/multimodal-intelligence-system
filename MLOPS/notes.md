@@ -225,3 +225,69 @@ Airflow Architectre
 -External Systems: Python, jobs, datasets, Spark, AWS, APIs
 -Metadata DB: Stores workflow definitions, metadata, task states, run info, scheduling info
 -API Server and Web UI: Lets user view workflows, trigger runs, inspect task...
+
+==================================
+Airflow setup
+==================================
+1.
+docker --version
+docker compose version
+
+2.
+cd "D:\New folder\mlops-first-pipeline"
+
+New-Item -ItemType Directory -Force airflow
+
+cd airflow
+
+3.
+Invoke-WebRequest `
+    -Uri "https://airflow.apache.org/docs/apache-airflow/3.4.0/docker-compose.yaml" `
+    -OutFile "docker-compose.yaml"
+
+4.
+New-Item -ItemType Directory -Force dags, logs, plugins, config
+
+5.
+Set-Content -Path ".env" -Value "AIRFLOW_UID=50000"
+
+6.
+docker compose up airflow-init
+
+7.
+docker compose up -d
+
+8.
+docker compose ps
+
+---------------------------------------------
+from datetime import datetime, timezone
+
+from airflow.sdk import dag, task
+
+
+@dag(
+    dag_id="hello_airflow",
+    schedule=None,  # Trigger manually for now
+    start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
+    catchup=False,
+    tags=["learning"],
+)
+def hello_airflow():
+
+    @task
+    def say_hello():
+        print("Hello from Apache Airflow!")
+
+    say_hello()
+
+
+hello_airflow()
+
+
+
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
+
+airflow standalone
+
+
