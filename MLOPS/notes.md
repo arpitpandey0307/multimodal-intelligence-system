@@ -291,3 +291,83 @@ export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
 airflow standalone
 
 
+===================================================
+LLMOPS
+===================================================
+-engineering duscipline of building, deploying,monitoring,evalutation and continuously improving applications powered by LLMs.
+
+MLOps- focuses on managing machine learning lifecycle,
+LLMOps- extends that lifecycle to application involving LLMs, prompts, RAG, agents, embeddings, model APIs
+
+Expectation from LLMops:
+- Build production-ready LLM applications using APIs, open soruce models, RAG
+- Version and manage prompts, dataset, models,
+- Evaluate LLM outputs for correctness, relebance, hallucination and safetu
+- Deploy LLM applications isof Docker, AWS, Kubernets
+- Monitor latency, token usage, costs, error and user feedback
+- Secutity controls, guardrails, data privacy protection 
+- Automate evaluation, deployment and model or prompt through CI/CD
+- Build and Operate LLM Powered agents and muti step workflows
+
+-------------------------------
+LLMOPS PRODUCTION ARCHITECTURE
+-------------------------------
+
+Frontend/CLient(React,Nextjs) -> Application API(FastAPI, Auth, Rate Limits) -> LLM WorkFLow (RAG, Prompts,Agents) -> Data Layer(Documents, Vector DB, Cache) ->Model Layer(Gemini API, Amazon Bedrock, Open-source models)
+
+LLMOps lifecycle and architecture
+
+1. Build - Data, prompts, Models, rag , agents
+2. Test and evaluate - Datasets, Quality metrics, Safety, Regression test
+3. Deploy - CI/CD, Docker, Cloud, Kubernetes, API gateway
+4. Monitor and Improve- Traces, Quality, Latency, costs
+5. Continuous Improvement- Fix Failures, Re-evaluate, Imporve prompts
+
+Tools to work:
+1. Python, FastAPI, Pydantic, Gemini API, LangChain, LangGraph
+2. Evaluation and Testing: DeepEvals, Ragas, promptfoo, pytest
+3. Tracing and Observability: Langfuse, Langsmith, MLFlow, Prometheus, Grafana
+4. Data and RAG: PostgreSQL, pgvector, Qdrant, Redis, S3
+5. Deployment: Docker, GitHub Actions, AWS, ECR, ECS, EC2, Terraform
+6. Security and Governance: AWS IAM, PII, Guardrails
+
+Projects:
+Beginner:
+Production ready LLM API:
+-Build a FastAPI application that uses LLM to summarise docs, classify request and generate structured responses
+SKills: Pydantic, API validation, retries, rate limiting, token usuage logging, Docker
+
+Intermediate:
+Enterprise RAG knowledge assistant
+- Creata a chatbot that answers a question from company docs with citations and source refrences
+Skills: ingestion pipeline, chunking , embeddings, vector db , retirueval evaluation, access control
+
+LLM evaluation and Observabilty Platfrom
+-Build evaluation pipline that compares model and prompt version , track failures and produce quality and cost reports
+SKIll: langfuse, ragas, mlflow, ragas, evaluation dataset, trackers, token counting
+
+Advanced:
+Agentic Customer Support Copilot:
+-Build an agent that seraches a knowdlege base, check order info, prepares a response and escalte complecx cases for human approval
+Skills:langraph toolcalling state management, retires, human-in-loop, agent tracing and tool failure recovery
+
+Prodcution:
+LLMOps Pltform on AWS
+-Deplot an LLM application with automated evaluation , staged relases, monitoring, Security controls and roolback
+SKills: AWS ECS, EKS, ECR,S3, CI/CD, terraform, promethues, grafana
+
+=============================================
+
+AI SUpport Copilot
+-User asks a question about a product or services and the application retireves relevant information from a knowledge base and genrates an answer with citations
+-We will integrate LLMops capablites: evaluation, tracing, prompt versioning, cost tracing, testing and deployment
+
+Tech Stack:
+Programming- Python
+UI- Streamlit
+LLM- Gemini API
+RAG Gramework- LangChain
+Vector Database- FAISS
+Evaluation- Ragas + Pytest
+Observability- Docker
+Version Control- Github
