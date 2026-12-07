@@ -371,3 +371,26 @@ Vector Database- FAISS
 Evaluation- Ragas + Pytest
 Observability- Docker
 Version Control- Github
+
+1.Basic Setup - Done
+2.Gemini API Integration
+3.Show output on streamlit UI
+4.Create a small knowledge base with product and return policy docs
+5.Load the documetns and split them into chunks
+6.Generate embeddings and create a FAISS vector index.
+7.Retrive relavant documents for each customer question
+8.Pass the retrived context to gemini and genrate answer with citations
+
+How do we ensure the model answer based on reliable information rather than its general knowledge ?
+
+Build the knowledge base:
+1.Document ingestion
+2.Text chunking
+3.Embeddings
+4.Vector similarity search
+
+FAISS- Facebook AI Similarity search
+- Build by meta for fast similarity seach and clustering of dense vectors
+
+How it works?
+- Vector Indexing- FAISS organizes high- dimensional eembeddings into specialized index strucutre.
