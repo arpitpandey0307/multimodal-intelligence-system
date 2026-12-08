@@ -394,3 +394,14 @@ FAISS- Facebook AI Similarity search
 
 How it works?
 - Vector Indexing- FAISS organizes high- dimensional eembeddings into specialized index strucutre.
+
+
+commands
+To run streamlit app
+- python -m streamlit run app.py
+To perform testing from pytest
+- python -m pytest -v
+Generate an XML test report:
+-python -m pytest --junitxml=pytest-results.xml
+Run RAGAS evaluation
+- python -m evaluation.run_ragas
